@@ -2,6 +2,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 
+type Pokemon = {
+  id: number;
+  name: string;
+  height: number;
+  weight: number;
+  sprites: { other: { "official-artwork": { front_default: string } } };
+  types: { type: { name: string } }[];
+  abilities: { ability: { name: string } }[];
+  stats: { base_stat: number; stat: { name: string } }[];
+};
 export default async function PokemonPage({
   params,
 }: {
@@ -9,7 +19,7 @@ export default async function PokemonPage({
 }) {
   const res = await fetch(`https://pokeapi.co/api/v2/pokemon/${params.id}`);
   if (!res.ok) notFound();
-  const pokemon = await res.json();
+  const pokemon: Pokemon = await res.json();
 
   return (
     <main style={{ padding: 20, maxWidth: 500, margin: "0 auto" }}>
@@ -29,7 +39,7 @@ export default async function PokemonPage({
 
       <p>
         <strong>Types :</strong>{" "}
-        {pokemon.types.map((t: any) => t.type.name).join(", ")}
+        {pokemon.types.map((t) => t.type.name).join(", ")}
       </p>
       <p>
         <strong>Taille :</strong> {pokemon.height / 10} m
@@ -39,11 +49,11 @@ export default async function PokemonPage({
       </p>
       <p>
         <strong>Capacités :</strong>{" "}
-        {pokemon.abilities.map((a: any) => a.ability.name).join(", ")}
+        {pokemon.abilities.map((a) => a.ability.name).join(", ")}
       </p>
 
       <h2>Statistiques</h2>
-      {pokemon.stats.map((s: any) => (
+      {pokemon.stats.map((s) => (
         <div key={s.stat.name} style={{ marginBottom: 6 }}>
           <span style={{ textTransform: "capitalize" }}>
             {s.stat.name} : {s.base_stat}
