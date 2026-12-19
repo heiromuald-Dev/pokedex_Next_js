@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 type Pokemon = { id: number; name: string };
 
@@ -52,7 +53,7 @@ export default function PokemonList({ pokemons }: { pokemons: Pokemon[] }) {
               color: "inherit",
             }}
           >
-            <img
+            <Image
               src={`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${p.id}.png`}
               alt={p.name}
               width={96}

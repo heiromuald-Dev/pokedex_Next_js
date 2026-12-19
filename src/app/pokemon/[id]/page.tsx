@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 
 export default async function PokemonPage({
   params,
@@ -18,7 +19,7 @@ export default async function PokemonPage({
         #{pokemon.id} {pokemon.name}
       </h1>
 
-      <img
+      <Image
         src={pokemon.sprites.other["official-artwork"].front_default}
         alt={pokemon.name}
         width={250}
